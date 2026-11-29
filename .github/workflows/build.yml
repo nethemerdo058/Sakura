@@ -29,7 +29,7 @@ jobs:
         run: flutter pub get
 
       - name: Create Flutter project (no-overwrite)
-        run: flutter create --no-overwrite . --platforms=android
+        run: flutter create --no-overwrite --project-name sakura . --platforms=android
 
       - name: Build Release APK
         run: flutter build apk --release
