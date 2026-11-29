@@ -1,0 +1,35 @@
+name: sakura
+description: A new Flutter project
+publish_to: "version"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+
+fonts:
+  - family: Croogla4F
+    fonts:
+      - asset: assets/fonts/Croogla4F.ttf
+
+assets:
+  - assets/images/
+  - assets/fonts/Croogla4F.ttf
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Croogla4F
+      fonts:
+        - asset: assets/fonts/Croogla4F.ttf
+  assets:
+    - assets/images/
