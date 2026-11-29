@@ -36,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
         unselectedItemColor: Colors.grey,
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: Icon(Icons.stories),
+            icon: Icon(Icons.auto_stories),
             label: 'Solar',
           ),
           BottomNavigationBarItem(
