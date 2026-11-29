@@ -1,3 +1,8 @@
+import 'package:sakura/screens/home_screen.dart';
+import 'package:sakura/screens/stories_screen.dart';
+import 'package:sakura/screens/explore_screen.dart';
+import 'package:sakura/screens/create_post_screen.dart';
+import 'package:sakura/screens/profile_screen.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
