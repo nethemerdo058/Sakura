@@ -11,14 +11,9 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.6
 
-fonts:
-  - family: Croogla4F
-    fonts:
-      - asset: assets/fonts/Croogla4F.ttf
-
 assets:
-  - assets/images/
   - assets/fonts/Croogla4F.ttf
+  - assets/images/Slogo.png
 
 dev_dependencies:
   flutter_test:
@@ -32,4 +27,5 @@ flutter:
       fonts:
         - asset: assets/fonts/Croogla4F.ttf
   assets:
-    - assets/images/
+    - assets/fonts/Croogla4F.ttf
+    - assets/images/Slogo.png

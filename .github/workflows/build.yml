@@ -28,8 +28,8 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Create Flutter project
-        run: flutter create . --platforms=android
+      - name: Create Flutter project (no-overwrite)
+        run: flutter create --no-overwrite . --platforms=android
 
       - name: Build Release APK
         run: flutter build apk --release
