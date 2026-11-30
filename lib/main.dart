@@ -259,9 +259,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     }),
                     child: p['imagePath'] != null
                         ? Image.file(File(p['imagePath']), height: 320, width: double.infinity, fit: BoxFit.cover)
-                        : Container(
-                            height: 300,width: double.infinity,
-color: p['color'],
+                        : Container(height: 300,width: double.infinity,color: p['color'],
 child: Center(child: Image.asset('Slogo.png', width: 90, height: 90)),
 ),
 ),
