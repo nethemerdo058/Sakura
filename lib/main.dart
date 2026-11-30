@@ -198,7 +198,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final isReels = _idx == 3;
 
     final pages = [
-      // 1. ANA AKIŞ (FEED)
+      // 1. ANA AKIS
       ListView(
         children: [
           SizedBox(
@@ -260,8 +260,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: p['imagePath'] != null
                         ? Image.file(File(p['imagePath']), height: 320, width: double.infinity, fit: BoxFit.cover)
                         : Container(
-                            height: 300,
-width: double.infinity,
+                            height: 300,width: double.infinity,
 color: p['color'],
 child: Center(child: Image.asset('Slogo.png', width: 90, height: 90)),
 ),
@@ -310,7 +309,7 @@ TextSpan(text: p['desc']),
 )),
 ],
 ),
-// 2. KEŞFET (EXPLORE)
+// 2. KESFET
 Column(
 children: [
 Padding(
@@ -338,9 +337,9 @@ child: const Icon(Icons.play_circle_outline, color: Colors.white70, size: 32),
 ),
 ],
 ),
-// 3. YENİ GÖNDERİ PAYLAŞMA (GALERİ SEÇİMLİ)
+// 3. YENI GONDERI PAYLASMA
 CreatePostView(onPost: _addPost),
-// 4. REELS / SHORTS KISA VİDEO AKIŞI
+// 4. REELS / SHORTS
 PageView.builder(
 scrollDirection: Axis.vertical,
 itemCount: reels.length,
@@ -409,7 +408,7 @@ Text(r['title'], style: const TextStyle(color: Colors.white, fontSize: 14)),
 );
 },
 ),
-// 5. PROFİL SAYFASI
+// 5. PROFIL SAYFASI
 Column(
 children: [
 Padding(
@@ -454,9 +453,13 @@ Expanded(
 child: GridView.builder(
 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 2, mainAxisSpacing: 2),
 itemCount: posts.length,
-itemBuilder: (, i) => _posts[i]['imagePath'] != null
-? Image.file(File(_posts[i]['imagePath']), fit: BoxFit.cover)
-: Container(color: _posts[i]['color'], child: Center(child: Image.asset('Slogo.png', width: 40, height: 40))),
+itemBuilder: (, i) {
+final item = _posts[i];
+if (item['imagePath'] != null) {
+return Image.file(File(item['imagePath']), fit: BoxFit.cover);
+}
+return Container(color: item['color'], child: Center(child: Image.asset('Slogo.png', width: 40, height: 40)));
+},
 ),
 ),
 ],
@@ -530,7 +533,7 @@ width: double.infinity,
 decoration: BoxDecoration(
 color: const Color(0xFFFFF0F4),
 borderRadius: BorderRadius.circular(16),
-border: Border.all(color: const Color(0xFFFE5C86).withValues(alpha: 0.4)),
+border: Border.all(color: const Color(0xFFFE5C86).withOpacity(0.4)),
 ),
 child: _pickedPath != null
 ? ClipRRect(borderRadius: BorderRadius.circular(16), child: Image.file(File(_pickedPath!), fit: BoxFit.cover))
