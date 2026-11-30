@@ -32,6 +32,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _userCtrl = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -50,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
               TextField(
                 controller: _userCtrl,
                 decoration: InputDecoration(
-                  hintText: 'Kullanıcı adı veya e-posta',
+                  hintText: 'Kullanici adi veya e-posta',
                   filled: true,
                   fillColor: Colors.grey.shade100,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
@@ -60,7 +61,7 @@ class _LoginScreenState extends State<LoginScreen> {
               TextField(
                 obscureText: true,
                 decoration: InputDecoration(
-                  hintText: 'Şifre',
+                  hintText: 'Sifre',
                   filled: true,
                   fillColor: Colors.grey.shade100,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
@@ -78,9 +79,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   onPressed: () => Navigator.pushReplacement(
                     context,
-                    MaterialPageRoute(builder: (_) => HomeScreen(username: _userCtrl.text.isEmpty ? 'neco58' : _userCtrl.text)),
+                    MaterialPageRoute(builder: (ctx) => HomeScreen(username: _userCtrl.text.isEmpty ? 'neco58' : _userCtrl.text)),
                   ),
-                  child: const Text('Giriş Yap', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  child: const Text('Giris Yap', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
               ),
             ],
@@ -104,17 +105,17 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<Map<String, dynamic>> _posts = [
     {
       'user': 'sakura_official',
-      'desc': 'Yeni nesil sosyal medya deneyimi Sakura ile başladı! 🌸',
+      'desc': 'Yeni nesil sosyal medya deneyimi Sakura ile basladi!',
       'likes': 1420,
       'liked': false,
       'saved': false,
-      'comments': ['Harika görünüyor!', 'Tasarım çok şık olmuş 🔥'],
+      'comments': ['Harika gorunuyor!', 'Tasarim cok sik olmus'],
       'imagePath': null,
       'color': const Color(0xFFFFD1DC),
     },
     {
       'user': 'ethem_dev',
-      'desc': 'Kendi sosyal medya uygulamamızı geliştirdik! 🚀',
+      'desc': 'Kendi sosyal medya uygulamamizi gelistirdik!',
       'likes': 894,
       'liked': true,
       'saved': true,
@@ -125,9 +126,9 @@ class _HomeScreenState extends State<HomeScreen> {
   ];
 
   final List<Map<String, dynamic>> _reels = [
-    {'user': 'sakura_reels', 'title': 'Bahar esintisi 🌸 #sakura #kesfet', 'likes': '12.4B', 'comments': '342', 'liked': false, 'color': const Color(0xFF2B192E)},
-    {'user': 'neco58', 'title': 'Kodlama gecesi 💻✨ #flutter #app', 'likes': '8.9B', 'comments': '128', 'liked': true, 'color': const Color(0xFF4A1936)},
-    {'user': 'design_tr', 'title': 'Minimalist pembe estetik 🎀 #uiux', 'likes': '45.1B', 'comments': '910', 'liked': false, 'color': const Color(0xFF6E1E4A)},
+    {'user': 'sakura_reels', 'title': 'Bahar esintisi #sakura #kesfet', 'likes': '12.4B', 'comments': '342', 'liked': false, 'color': const Color(0xFF2B192E)},
+    {'user': 'neco58', 'title': 'Kodlama gecesi #flutter #app', 'likes': '8.9B', 'comments': '128', 'liked': true, 'color': const Color(0xFF4A1936)},
+    {'user': 'design_tr', 'title': 'Minimalist pembe estetik #uiux', 'likes': '45.1B', 'comments': '910', 'liked': false, 'color': const Color(0xFF6E1E4A)},
   ];
 
   void _addPost(String desc, String? imagePath) {
@@ -164,9 +165,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 Expanded(
                   child: ListView.builder(
                     itemCount: (post['comments'] as List).length,
-                    itemBuilder: (_, i) => ListTile(
+                    itemBuilder: (BuildContext context, int index) => ListTile(
                       leading: const CircleAvatar(radius: 14, backgroundColor: Color(0xFFFE5C86), child: Icon(Icons.person, size: 14, color: Colors.white)),
-                      title: Text(post['comments'][i], style: const TextStyle(fontSize: 14)),
+                      title: Text(post['comments'][index], style: const TextStyle(fontSize: 14)),
                     ),
                   ),
                 ),
@@ -207,7 +208,7 @@ class _HomeScreenState extends State<HomeScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               itemCount: 8,
-              itemBuilder: (_, i) => Padding(
+              itemBuilder: (BuildContext context, int index) => Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6),
                 child: Column(
                   children: [
@@ -223,14 +224,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: CircleAvatar(
                           radius: 25,
                           backgroundColor: const Color(0xFFFFE4EC),
-                          child: i == 0
+                          child: index == 0
                               ? Image.asset('Slogo.png', width: 32, height: 32)
-                              : Text('U$i', style: const TextStyle(color: Color(0xFFFE5C86), fontWeight: FontWeight.bold)),
+                              : Text('U$index', style: const TextStyle(color: Color(0xFFFE5C86), fontWeight: FontWeight.bold)),
                         ),
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(i == 0 ? 'Hikayen' : 'uye_$i', style: const TextStyle(fontSize: 11)),
+                    Text(index == 0 ? 'Hikayen' : 'uye_$index', style: const TextStyle(fontSize: 11)),
                   ],
                 ),
               ),
@@ -259,7 +260,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     }),
                     child: p['imagePath'] != null
                         ? Image.file(File(p['imagePath']), height: 320, width: double.infinity, fit: BoxFit.cover)
-                        : Container(height: 300,width: double.infinity,color: p['color'],
+: Container(
+height: 300,
+width: double.infinity,
+color: p['color'],
 child: Center(child: Image.asset('Slogo.png', width: 90, height: 90)),
 ),
 ),
@@ -289,7 +293,7 @@ onPressed: () => setState(() => p['saved'] = !p['saved']),
 ),
 Padding(
 padding: const EdgeInsets.symmetric(horizontal: 16),
-child: Text('${p['likes']} beğenme', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+child: Text('${p['likes']} begenme', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
 ),
 Padding(
 padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
@@ -327,8 +331,8 @@ Expanded(
 child: GridView.builder(
 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 2, mainAxisSpacing: 2),
 itemCount: 21,
-itemBuilder: (_, i) => Container(
-color: Color.lerp(const Color(0xFFFFD1DC), const Color(0xFFFE5C86), (i % 6) / 6),
+itemBuilder: (BuildContext context, int index) => Container(
+color: Color.lerp(const Color(0xFFFFD1DC), const Color(0xFFFE5C86), (index % 6) / 6),
 child: const Icon(Icons.play_circle_outline, color: Colors.white70, size: 32),
 ),
 ),
@@ -340,9 +344,9 @@ CreatePostView(onPost: _addPost),
 // 4. REELS / SHORTS
 PageView.builder(
 scrollDirection: Axis.vertical,
-itemCount: reels.length,
-itemBuilder: (, i) {
-final r = _reels[i];
+itemCount: _reels.length,
+itemBuilder: (BuildContext context, int index) {
+final r = _reels[index];
 return Container(
 color: r['color'],
 child: Stack(
@@ -353,7 +357,7 @@ mainAxisSize: MainAxisSize.min,
 children: [
 const Icon(Icons.play_arrow_rounded, size: 90, color: Colors.white54),
 const SizedBox(height: 8),
-Text('Sakura Reels #${i + 1}', style: const TextStyle(color: Colors.white70, fontSize: 16)),
+Text('Sakura Reels #${index + 1}', style: const TextStyle(color: Colors.white70, fontSize: 16)),
 ],
 ),
 ),
@@ -422,8 +426,8 @@ Expanded(
 child: Row(
 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
 children: [
-Column(children: [Text('${_posts.length}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)), const Text('Gönderi')]),
-const Column(children: [Text('1.2B', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)), Text('Takipçi')]),
+Column(children: [Text('${_posts.length}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)), const Text('Gonderi')]),
+const Column(children: [Text('1.2B', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)), Text('Takipci')]),
 const Column(children: [Text('240', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)), Text('Takip')]),
 ],
 ),
@@ -440,7 +444,7 @@ crossAxisAlignment: CrossAxisAlignment.start,
 children: [
 Text('@${widget.username}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
 const SizedBox(height: 2),
-const Text('Sakura Resmi İçerik Üreticisi 🌸', style: TextStyle(fontSize: 13, color: Colors.black54)),
+const Text('Sakura Resmi Icerik Ureticisi', style: TextStyle(fontSize: 13, color: Colors.black54)),
 ],
 ),
 ),
@@ -450,9 +454,9 @@ const Divider(height: 1),
 Expanded(
 child: GridView.builder(
 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 2, mainAxisSpacing: 2),
-itemCount: posts.length,
-itemBuilder: (, i) {
-final item = _posts[i];
+itemCount: _posts.length,
+itemBuilder: (BuildContext context, int index) {
+final item = _posts[index];
 if (item['imagePath'] != null) {
 return Image.file(File(item['imagePath']), fit: BoxFit.cover);
 }
@@ -485,7 +489,7 @@ IconButton(icon: const Icon(Icons.maps_ugc_outlined, color: Colors.black87), onP
 body: pages[_idx],
 bottomNavigationBar: BottomNavigationBar(
 currentIndex: _idx,
-onTap: (i) => setState(() => _idx = i),
+onTap: (int index) => setState(() => _idx = index),
 backgroundColor: isReels ? Colors.black : Colors.white,
 selectedItemColor: const Color(0xFFFE5C86),
 unselectedItemColor: isReels ? Colors.white60 : Colors.black54,
@@ -493,9 +497,9 @@ showSelectedLabels: false,
 showUnselectedLabels: false,
 type: BottomNavigationBarType.fixed,
 items: const [
-BottomNavigationBarItem(icon: Icon(Icons.home_filled, size: 28), label: 'Akış'),
-BottomNavigationBarItem(icon: Icon(Icons.search, size: 28), label: 'Keşfet'),
-BottomNavigationBarItem(icon: Icon(Icons.add_box_outlined, size: 28), label: 'Paylaş'),
+BottomNavigationBarItem(icon: Icon(Icons.home_filled, size: 28), label: 'Akis'),
+BottomNavigationBarItem(icon: Icon(Icons.search, size: 28), label: 'Kesfet'),
+BottomNavigationBarItem(icon: Icon(Icons.add_box_outlined, size: 28), label: 'Paylas'),
 BottomNavigationBarItem(icon: Icon(Icons.movie_creation_outlined, size: 28), label: 'Reels'),
 BottomNavigationBarItem(icon: Icon(Icons.person_outline, size: 28), label: 'Profil'),
 ],
@@ -504,7 +508,7 @@ BottomNavigationBarItem(icon: Icon(Icons.person_outline, size: 28), label: 'Prof
 }
 }
 class CreatePostView extends StatefulWidget {
-final Function(String, String?) onPost;
+final void Function(String desc, String? path) onPost;
 const CreatePostView({super.key, required this.onPost});
 @override
 State createState() => _CreatePostViewState();
@@ -540,7 +544,7 @@ mainAxisAlignment: MainAxisAlignment.center,
 children: [
 Icon(Icons.add_photo_alternate_outlined, size: 48, color: Color(0xFFFE5C86)),
 SizedBox(height: 8),
-Text('Galeriden Fotoğraf Seç', style: TextStyle(color: Color(0xFFFE5C86), fontWeight: FontWeight.bold)),
+Text('Galeriden Fotograf Sec', style: TextStyle(color: Color(0xFFFE5C86), fontWeight: FontWeight.bold)),
 ],
 ),
 ),
@@ -550,7 +554,7 @@ TextField(
 controller: _ctrl,
 maxLines: 3,
 decoration: InputDecoration(
-hintText: 'Açıklama yaz...',
+hintText: 'Aciklama yaz...',
 filled: true,
 fillColor: Colors.grey.shade100,
 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
@@ -568,12 +572,12 @@ shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
 ),
 onPressed: () {
 if (_ctrl.text.isNotEmpty || _pickedPath != null) {
-widget.onPost(_ctrl.text.isEmpty ? 'Yeni fotoğraf 🌸' : _ctrl.text, _pickedPath);
+widget.onPost(_ctrl.text.isEmpty ? 'Yeni fotograf' : _ctrl.text, _pickedPath);
 _ctrl.clear();
 setState(() => _pickedPath = null);
 }
 },
-child: const Text('Paylaş', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+child: const Text('Paylas', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
 ),
 ),
 ],
